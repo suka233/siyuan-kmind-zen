@@ -1,5 +1,41 @@
 # KMind Zen SiYuan Changelog
 
+## 0.48.0 - 2026-12-02
+
+### English
+
+#### New
+
+- Update notes: after updating across several versions, the dialog shows “N updates since X” and lists every version you haven't seen, with major releases first and marked “Major”. A “Latest major update” card stays pinned at the top, so later minor releases no longer push it out of view. If you choose “Remind later”, the unread notes are still there next time.
+- The first-run guide now has 8 steps: Welcome, Create a map (document tree, dock, block maps), Drag in documents and blocks, Outline maps, View modes, Whiteboard, Zen mode, and Learn more. Demo animations come in Chinese and English and follow the interface language. It does not open automatically for existing users; click the KMind Zen icon in the top bar and choose “Quick start” to view it.
+
+#### Fixes
+
+- In Zen mode, the collapsed whiteboard entry is now hidden too.
+- You can now copy map and node mirror blocks while the map is read-only or being edited elsewhere. Inserting a mirror block still requires an editable map.
+
+#### Improvements
+
+- When a map won't open, the error page and diagnostics now state the real reason, such as a damaged main file, a root that doesn't match, or a file created by a newer version. Previously these cases were often reported as the same generic error.
+- Sending diagnostics: diagnostics include the original error messages, file paths and folder listings. The entire project and the resources it references are attached by default; you can uncheck this. With an activated license, license details are included so we can contact you; without one, a contact email is required and is remembered only on this device.
+
+### 中文
+
+#### 新增
+
+- 更新提示：一次跨过多个版本升级时，弹框显示“自 X 以来的 N 个更新”，把没看过的版本都列出来，重大更新排在前面并带“重大更新”标记。顶部固定一张“最近一次重大更新”卡片，不会再被之后的小版本挤掉。点“稍后提醒”后，这些内容下次还在。
+- 首次安装引导改为 8 步：欢迎、新建导图（文档树、Dock、块导图）、拖拽文档和块、大纲导图、视图模式、白板、禅模式、继续了解。演示动图分中英两套，跟随界面语言。已经装过插件的用户不会自动弹出，可以点顶栏的 KMind Zen 图标，选「快速开始」查看。
+
+#### 修复
+
+- 禅模式下，收起状态的白板入口也会隐藏。
+- 导图只读或正在别处编辑时，仍然可以复制导图镜像块和节点镜像块；插入镜像块仍需要导图可编辑。
+
+#### 优化
+
+- 导图打不开时，失败页和诊断写明真实原因，例如主文件损坏、根节点对不上、由更新的版本创建；以前这些情况常被笼统地归为同一种错误。
+- 发送诊断时：诊断里包含原始报错、文件路径和目录列表；默认附带整个项目和它引用的资源，可以取消勾选；已激活授权时自动附带授权信息，方便我们联系你，没有授权时需要填写联系邮箱，邮箱只记在本机。
+
 ## 0.47.0 - 2026-11-26
 
 ### English
