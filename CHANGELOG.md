@@ -1,5 +1,71 @@
 # KMind Zen SiYuan Changelog
 
+## 0.49.0 - 2026-12-13
+
+### English
+
+#### New
+
+- Phones get a bottom action bar: with nothing selected it offers undo, redo, search, whiteboard, fit to screen, minimap and “More”; with a node selected it switches to undo, redo, sibling, child, collapse, properties and “More”. Buttons are dimmed when the map is read-only. Tablets and computers keep their current layout.
+- On phones, new nodes and renames are typed in a bottom composer: the input row sits right above the keyboard with a row of quick keys above it. Tap ⊕ to switch to the Structure, Format and Properties pages, where you can insert formulas, code blocks, images and links, and set tasks, fill color, icons, notes, tags, comments and width. Pressing Enter to send waits until your input method has committed the text.
+- Node gestures on phones: drag with one finger to pan the canvas; long-press a node to pick it up (with a vibration) and drag it to a new place, with the canvas scrolling when you reach an edge; tap a selected node to rename it; double-tap empty space to fit the whole map, and double-tap again to return to the previous view.
+- After you delete nodes on a phone, an undo notice above the bottom bar shows how many nodes were deleted. Tapping “Undo” reverts only that deletion, then selects and scrolls to the restored nodes.
+- On phones, the menus opened by long-pressing a node, empty space or a summary, and the link, icon, tag, note, comment, style, theme and image panels, are now bottom sheets; sheets with an input field sit right above the keyboard. The menus offer the same commands as the context menus on a computer.
+- On phones, KMind no longer draws its own top bar: switching between map and outline, save status, the map list and the project entry are in the view menu under “More” on the bottom bar. If saving fails, a notice stays above the bottom bar.
+- On phones, the search field sits right above the keyboard with results listed upward, and closes after you tap a result. On Android, the system Back button first closes KMind's sheets and menus, then the composer, and only then goes to SiYuan.
+- Phones work in landscape too: when the composer doesn't fit, it extends upward over SiYuan's top bar, and bottom sheets such as long-press menus can use the full height of the map area.
+- The whiteboard can now be edited on phones, tablets and other touch devices (previously view-only): pinch to zoom and pan with two fingers, and long-press with one finger to open the menu. After you draw once with a stylus, pen mode turns on: the stylus draws and your finger pans, and the stylus eraser end erases. Whiteboard buttons have larger tap targets, the canvas moves out of the keyboard's way while you edit whiteboard text, and on phones whiteboard text and sticky notes are also edited in the bottom composer. Maps in mirror blocks still only display the whiteboard.
+
+#### Fixes
+
+- Dragging a SiYuan document or block onto empty space in a map did nothing (since 0.47.0).
+- On SiYuan 3.8.10 and later, “Open notebook MOC” in the notebook context menu reported a missing docId.
+- On SiYuan 3.8.10 and later, the document created by “Insert KMind below document” was placed last among its siblings instead of right below the current document.
+- Document maps and outline maps lost line breaks within paragraphs, tabs and consecutive spaces; inline styles no longer show up in nodes as {: …} text.
+- After choosing SVG in “Copy as image” for a whiteboard selection, pasting into a SiYuan document produced an empty image; it is now saved as an .svg image.
+- Pasting rich text from a web page or another editor into nodes, notes or the outline dropped links, formatting and paragraphs, leaving only plain text.
+- Exporting or copying a whiteboard selection as PNG showed images as broken-image icons and dropped the fill of selected colored frames.
+- After inserting a parent node, summaries attached to the wrapped nodes disappeared from the canvas and were later deleted when a node was moved; summaries now move with those nodes.
+- Release dates in the update notes showed one day early in time zones west of UTC, such as the Americas.
+
+#### Improvements
+
+- When you open SiYuan in a browser over plain HTTP (for example via a LAN IP address), the error page for a map that won't open now explains why: browsers don't provide Web Locks in this case. It suggests using the SiYuan app or HTTPS instead. Previously it showed a generic “Failed to open” message.
+- The margin for “Copy as image” in the node context menu is reduced from 80 to 24; whole-map exports and whiteboard selections are unchanged.
+- On phones: the update notes and the plugin guide don't open on first install; the plugin settings keep only “Double-click on blank canvas” and hide keyboard and mouse options such as drag mode and scroll wheel; entries that only make sense on a computer, such as keyboard shortcuts and canvas interaction, are hidden, and split view is not offered. The values of these settings on your computers are not affected.
+
+### 中文
+
+#### 新增
+
+- 手机上改用底部操作栏：没选中时是撤销、重做、搜索、白板、适配画布、缩略图和「更多」；选中节点后换成撤销、重做、同级、子级、折叠、属性和「更多」。只读时按钮置灰。平板和电脑上的布局不变。
+- 手机上新建和改名在底部输入台里完成：输入行贴着键盘，上方是快捷键行；点 ⊕ 换成结构、格式、属性三页面板，可以插入公式、代码块、图片和链接，也能设置任务、填充色、图标、备注、标签、批注和宽度。回车发送时会等输入法的候选字上屏。
+- 手机上的节点手势：单指拖动平移画布；长按拿起节点（有振动）后拖到新位置，拖到边缘时画布自动滚动；点已选中的节点直接改名；双击空白处适配整张导图，再双击回到原来的视角。
+- 手机上删除节点后，底栏上方显示撤销提示，写明删了几个节点；点「撤销」只恢复这一次删除，并选中、定位到恢复的节点。
+- 手机上长按节点、空白处或概要打开的菜单，以及链接、图标、标签、备注、批注、样式、主题、图片面板，都改成底部面板；有输入框的面板贴着键盘。菜单里的命令和电脑上的右键菜单一致。
+- 手机上 KMind 不再画自己的顶部栏：导图和大纲切换、保存状态、导图列表和项目入口都放进底栏「更多」打开的视图菜单；保存失败时底栏上方会一直提示。
+- 手机上的搜索框贴着键盘，结果向上排列，点结果定位后自动收起。安卓系统返回键先关闭 KMind 打开的面板和菜单，再关闭输入台，最后才交给思源。
+- 手机横屏也能用：输入台放不下时向上越过思源顶栏展开，长按菜单等底部面板也能用上整个导图区的高度。
+- 手机、平板等触屏设备上可以编辑白板（以前只能看）：双指缩放和平移，单指长按打开菜单；用手写笔画过一次后进入笔模式，笔负责画、手指负责平移，笔尾可以当橡皮。白板按钮的点按区域加大，编辑白板文字时画布会避开键盘；手机上白板文字和便签也在底部输入台里编辑。镜像块里的导图仍然只显示白板。
+
+#### 修复
+
+- 拖入思源文档或块到导图空白处没有反应（0.47.0 起）。
+- 思源 3.8.10 起，在笔记本右键菜单里「打开笔记本 MOC」提示 docId 缺失。
+- 思源 3.8.10 起，「文档下方插入 KMind」新建的文档排到同级最后，而不是当前文档下方。
+- 文档导图和大纲导图丢失段内换行、制表符和连续空格；行内样式不再以 {: …} 文字出现在节点里。
+- 白板选区「复制为图片」选 SVG 后，粘到思源文档里是空的；现在会存成 .svg 图片。
+- 从网页或其它编辑器粘贴富文本到节点、备注和大纲时，链接、格式和分段被去掉，只剩纯文本。
+- 白板选区导出或复制为 PNG 时，图片显示成破图图标，选中有色画框时丢了填色。
+- 插入父节点后，挂在被包进去的节点上的概要会从画布上消失，之后移动节点时被删掉；现在概要跟着这些节点走。
+- 更新提示里的版本发布日期，在美洲等西半球时区早一天。
+
+#### 优化
+
+- 用浏览器通过普通 HTTP（例如局域网 IP）访问思源时，导图打不开的失败页会说明原因：这种情况下浏览器不提供 Web Locks，建议改用思源客户端或 HTTPS。以前显示的是笼统的「打开失败」。
+- 节点右键「复制为图片」的边距从 80 缩小到 24；整图导出和白板选区不变。
+- 手机上：第一次安装不弹更新提示和插件引导；插件设置只保留「空白处双击」，隐藏拖动模式、滚轮等键盘鼠标选项；隐藏快捷键、画布交互等只对电脑有意义的入口，也不提供分屏视图。这些设置在电脑上的值不受影响。
+
 ## 0.48.0 - 2026-12-02
 
 ### English

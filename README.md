@@ -8,7 +8,7 @@ Unlike KMind2, KMind Zen was rebuilt from the ground up, with a redesigned core,
 
 ![A KMind Zen map growing to-dos, notes, comments, icons, tags, links, cloze deletions, a formula, a relationship line, and nested summaries](assets/showcase-content.en-US.webp)
 
-**Version:** `0.48.0` · [Changelog](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [Release notes on kmind.app](https://kmind.app/en/changelog/siyuan)
+**Version:** `0.49.0` · [Changelog](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [Release notes on kmind.app](https://kmind.app/en/changelog/siyuan)
 
 ## See It in Action
 
@@ -80,7 +80,7 @@ Step-by-step tutorials with more clips: [SiYuan plugin tutorials](https://kmind.
 - Configurable canvas drag and wheel behavior for users who prefer blank-space panning, blank-space marquee selection, or `Ctrl/Cmd` wheel zoom.
 - Improved hyperlink support, including multiple links per node and custom icons for each link.
 - A more polished Zen mode and read-only experience, with the current state clearly visible and easy to exit from the top-right corner.
-- A mobile experience optimized as much as possible, with a dedicated UI for mobile devices. More feedback is still needed to keep improving it.
+- A touch interface designed for phones: the bottom action bar follows your selection, new nodes and renames are typed in a bottom composer right above the keyboard, and long-press menus and node properties open as bottom sheets; the whiteboard is editable on phones and tablets too. Feedback is welcome.
 - Configurable KMind Zen shortcuts that stay scoped to the active mind map experience.
 - Core editing capabilities such as rich text nodes, rich text notes, multi-root maps, node images with quick resizing and positioning, TODOs, icons, notes, tags, format painter, and relationship lines.
 
