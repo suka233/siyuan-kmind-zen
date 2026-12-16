@@ -8,7 +8,11 @@ Unlike KMind2, KMind Zen was rebuilt from the ground up, with a redesigned core,
 
 ![A KMind Zen map growing to-dos, notes, comments, icons, tags, links, cloze deletions, a formula, a relationship line, and nested summaries](assets/showcase-content.en-US.webp)
 
-**Version:** `0.49.0` · [Changelog](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [Release notes on kmind.app](https://kmind.app/en/changelog/siyuan)
+**Version:** `0.49.1` · [Changelog](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [Release notes on kmind.app](https://kmind.app/en/changelog/siyuan)
+
+## What's New
+
+Map and node mirror blocks now appear during SiYuan flashcard reviews. On phones, tap the outline text to reopen the keyboard and preview whiteboard text and sticky notes as you type.
 
 ## See It in Action
 

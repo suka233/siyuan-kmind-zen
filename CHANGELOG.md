@@ -1,5 +1,35 @@
 # KMind Zen SiYuan Changelog
 
+## 0.49.1 - 2026-12-16
+
+### English
+
+#### Fixes
+
+- Fixed an issue where map and node mirror blocks appeared blank during SiYuan flashcard reviews.
+- Fixed an issue on phones where tapping the text in Outline view failed to reopen the on-screen keyboard after you dismissed it.
+- Fixed an issue where group and icon names in the icon picker did not follow the interface language.
+
+#### Improvements
+
+- When you edit whiteboard text or sticky notes on a phone, the canvas now shows what you type before you tap “Done”.
+- On phones, the guide on an empty whiteboard disappears as soon as you tap a whiteboard tool or start using the canvas, keeping the canvas clear.
+- Long English words now wrap more naturally in menus and the formatting panel on phones.
+
+### 中文
+
+#### 修复
+
+- 修复思源闪卡复习时，导图镜像块和节点镜像块显示空白的问题。
+- 修复手机端大纲模式下，收起软键盘后，再次点击正文无法唤起键盘的问题。
+- 修复图标选择面板中的分组名称和图标名称未跟随界面语言的问题。
+
+#### 优化
+
+- 手机上编辑白板文字和便签时，画布会实时显示正在输入的内容，无需等到点击「完成」。
+- 手机上打开空白板后，点击任意白板工具或开始操作画布，引导卡会自动收起，避免遮挡画布。
+- 优化手机端菜单和格式面板中较长英文单词的换行显示。
+
 ## 0.49.0 - 2026-12-13
 
 ### English
