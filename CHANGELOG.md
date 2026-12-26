@@ -1,5 +1,45 @@
 # KMind Zen SiYuan Changelog
 
+## 0.50.0 - 2026-12-26
+
+### English
+
+#### New
+
+- Works with SiYuan's built-in MCP service: once an AI client that supports MCP is connected to SiYuan, it can list open maps, read outlines, search nodes and look up a node's context. It can also create Dock maps and append nodes to an open map. It cannot change, move or delete existing nodes, or read MOC maps.
+- Mac trackpad support: “Wheel behavior” under “Canvas interaction” has a new “Automatic” option, the default for new users. Swiping on a trackpad or Magic Mouse pans the canvas, a pinch zooms, and a regular mouse wheel still zooms. If you are upgrading, your setting stays as it is; the first time you zoom by swiping on a Mac trackpad, a one-time notice offers to switch. The wheel works as before on Windows and Linux.
+- Maps in the document tree can have SiYuan document tags: right-click a map in the document tree and choose “Document tags”, or open it from the “Project” panel inside the map. Once saved, the map can be found in SiYuan's tag panel. Document tags are separate from node tags and are not available for MOC documents.
+- Other SiYuan plugins and siyuan:// links can open KMind's map search with a keyword. See the plugin README for how to call it.
+
+#### Improvements
+
+- Pinching on a trackpad now zooms the canvas in step with your fingers; it used to lag behind. Ctrl/Cmd + wheel zooms at the same speed as before.
+- SiYuan Agent now checks for edit access before writing to a map, and does not write if the map is read-only or being edited elsewhere. If nodes were added but saving failed, it says so, so the same nodes are not added twice.
+
+#### Other
+
+- To use MCP, keep SiYuan open on a computer, either the desktop app or in a browser. It has been tested with SiYuan 3.9.1. Results can include the contents of your notes, so only authorize clients you trust. See the plugin README for how to connect and what each tool does.
+- On a Mac, “Automatic” can take some mice with smooth scrolling for a trackpad, so their wheel pans. To keep zooming with the wheel, set “Wheel behavior” to “Zoom directly”.
+
+### 中文
+
+#### 新增
+
+- 接入思源内置的 MCP 服务：支持 MCP 的 AI 客户端连接思源后，可以列出已打开的导图，读取大纲，搜索节点，查看节点上下文，也可以新建 Dock 导图，或往已打开的导图里追加节点。目前不能修改、移动或删除已有节点，也不能读取 MOC 导图。
+- 适配 Mac 触摸板：「画布操作习惯」里的「滚轮行为」新增「自动」，新用户默认使用。触摸板和妙控鼠标滑动时平移画布，捏合缩放，普通鼠标的滚轮照旧缩放。升级的用户保持原来的设置，在 Mac 上第一次用触摸板滑动缩放时会提示一次，可以直接切换。Windows 和 Linux 上的滚轮用法不变。
+- 文档树里的导图可以添加思源文档标签：在文档树右键导图，选择「文档标签」，或在导图的「项目」面板里打开。保存后可以在思源标签面板里检索。文档标签和节点标签分开管理，MOC 文档不支持。
+- 其他思源插件和 siyuan:// 链接可以带关键词打开 KMind 的导图搜索，写法见插件说明文档。
+
+#### 优化
+
+- 触摸板捏合缩放时，画布跟着手指同步缩放，以前偏慢。Ctrl / ⌘ + 滚轮的缩放速度不变。
+- 思源 Agent 写入导图前会先检查编辑权限，导图只读或正在别处编辑时不会写入。节点已写入但保存失败时会说明情况，避免重复添加。
+
+#### 其它
+
+- 使用 MCP 时，需要保持思源桌面端或电脑浏览器里的思源页面打开，已在思源 3.9.1 上验证。读取结果可能包含笔记内容，请只授权可信的客户端。连接方法和工具说明见插件说明文档。
+- 少数带平滑滚动的鼠标在 Mac 上会被「自动」当成触摸板，滚轮变成平移。想继续用滚轮缩放，把「滚轮行为」改成「直接缩放」即可。
+
 ## 0.49.1 - 2026-12-16
 
 ### English

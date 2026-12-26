@@ -8,11 +8,11 @@ KMind Zen 是全新的专业导图工具，起步于思源，走向更广阔的�
 
 ![一张 KMind Zen 导图依次长出待办、备注、批注、图标、标签、链接、挖空、公式、关联线和两层概要](assets/showcase-content.zh-CN.webp)
 
-**版本：** `0.49.1` · [更新日志](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [官网更新说明](https://kmind365.cn/zh/changelog/siyuan)
+**版本：** `0.50.0` · [更新日志](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [官网更新说明](https://kmind365.cn/zh/changelog/siyuan)
 
 ## 本次更新
 
-思源闪卡复习时能正常显示导图和节点镜像。手机上再次点按大纲正文可以唤起键盘，编辑白板文字和便签时可以实时预览。
+支持 MCP 的 AI 客户端可以通过思源读取、新建和续写导图。Mac 触摸板滑动平移画布，捏合缩放。文档树里的导图可以添加思源文档标签。
 
 ## 效果预览
 
@@ -110,6 +110,41 @@ KMind Zen 是全新的专业导图工具，起步于思源，走向更广阔的�
 - 对接思源 Agent，可直接创建 Dock 栏导图，并操作打开的文档树导图和 Dock 栏导图。
 - 在思源 Dock 栏中创建导图。
 - 得益于思源的块设计，导图和导图节点都可以复制出永久超链接。该超链接可以任意粘贴到外部软件，点击后会自动打开思源，然后打开该导图并跳转到指定节点。
+
+### 文档标签
+
+在文档树右键点击导图文档，选择「文档标签」，也可以打开导图左侧的「项目」面板。输入标签后按回车添加，或选择已有标签，点 × 移除。保存后可以在思源标签面板检索整篇文档。节点标签单独管理。
+
+### 从其他思源插件打开搜索
+
+在插件实例中调用 `openSearch`，传入非空的单行关键词。省略 `rootDocId` 时搜索当前可见的导图项目。桌面端可以指定项目根 ID 打开目标导图，手机端请先打开目标导图。下面的 `docId` 是文档树导图对应的思源文档 ID。
+
+```js
+const kmind = this.app.plugins.find(plugin => plugin.name === "siyuan-kmind-zen");
+await kmind.openSearch({ query: "项目计划" });
+await kmind.openSearch({ query: "项目计划", rootDocId: "doctree:" + docId });
+```
+
+也可以生成思源链接。将可选的 `rootDocId` 放入同一个对象，整个对象只编码一次。
+
+```js
+const data = { schemaVersion: 1, action: "openSearch", query: "项目计划" };
+const url = "siyuan://plugins/siyuan-kmind-zen?data=" + encodeURIComponent(JSON.stringify(data));
+```
+
+关键词按普通文本搜索，命中结果显示在 KMind 搜索框中。方法返回 `Promise<void>`，参数错误、没有可用导图或当前编辑无法提交时会拒绝请求。
+
+### 思源 Agent 和 MCP
+
+思源 Agent 可以列出打开的导图、读取大纲、搜索节点、查看节点上下文、新建 Dock 导图、添加独立根节点和续写子树。写入已有导图需要当前窗口持有编辑锁。
+
+MCP 首版在思源 3.9.1 验证。保持思源桌面端或桌面浏览器页面打开，在支持 MCP 的客户端连接思源内置的 `/mcp` 服务，使用思源的认证和工具开放设置。请只授权可信的客户端，读取结果可能包含笔记摘要。通过 `tools/list` 查找包含下列名称的工具，以思源返回的完整名称调用。
+
+- `kmind_read` 用 `{"action":"list"}` 获取窗口和已打开的项目，没有响应的窗口带 `error`，不带 `data`。用 `{"action":"outline"}` 读取当前导图，`{"action":"search","query":"计划"}` 搜索节点，`{"action":"context","id":"节点 ID"}` 查看上下文。可用 `rootDocId` 指定已打开项目，读取该项目当前显示的导图。省略节点 ID 时使用选中节点。MOC 不在读取范围内。
+- `kmind_create` 用 `{"query":"# 项目计划\n## 里程碑\n## 验收"}` 新建一张 Dock 导图。仅支持 Markdown 标题大纲，最多 12,000 字符、80 个节点。超时或断线后先查看 Dock，避免重复创建。
+- `kmind_append` 向已打开的导图追加节点。用 `{"rootDocId":"项目根 ID","id":"节点 ID","expectedText":"里程碑","query":"# 内测\n## 检查清单"}` 在该节点下续写，用 `{"rootDocId":"项目根 ID","query":"# 风险\n## 进度"}` 添加独立根节点。`rootDocId` 取自 `list`。`expectedText` 可省略，填写后节点标题不一致时停止写入。大纲限制与 `kmind_create` 相同。节点写入该项目当前显示的导图，所在窗口需持有编辑锁，你的选区保持不变。你正在这张导图里编辑白板文字时，写入会被拒绝，稍后重试即可。返回 `saved: false` 表示节点已在导图中但保存失败，请勿重复追加。超时或断线后先读取大纲，确认没有写入再重试。MCP 不能修改、移动或删除已有节点。
+
+多窗口时先用 `list` 获取 `windows[].windowId`，后续读取、创建和追加请求均需携带该 `windowId`。重连后请重新获取。
 
 ## 开发路线
 

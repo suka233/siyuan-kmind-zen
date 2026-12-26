@@ -8,11 +8,11 @@ Unlike KMind2, KMind Zen was rebuilt from the ground up, with a redesigned core,
 
 ![A KMind Zen map growing to-dos, notes, comments, icons, tags, links, cloze deletions, a formula, a relationship line, and nested summaries](assets/showcase-content.en-US.webp)
 
-**Version:** `0.49.1` · [Changelog](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [Release notes on kmind.app](https://kmind.app/en/changelog/siyuan)
+**Version:** `0.50.0` · [Changelog](https://github.com/suka233/siyuan-kmind-zen/blob/master/CHANGELOG.md) · [Release notes on kmind.app](https://kmind.app/en/changelog/siyuan)
 
 ## What's New
 
-Map and node mirror blocks now appear during SiYuan flashcard reviews. On phones, tap the outline text to reopen the keyboard and preview whiteboard text and sticky notes as you type.
+AI clients that support MCP can read, create and extend maps through SiYuan. On a Mac trackpad, swipe to pan the canvas and pinch to zoom. Maps in the document tree can now have SiYuan document tags.
 
 ## See It in Action
 
@@ -104,6 +104,41 @@ Step-by-step tutorials with more clips: [SiYuan plugin tutorials](https://kmind.
 - SiYuan Agent can create dock maps and operate open document-tree maps and dock maps.
 - Create mind maps from the SiYuan dock.
 - Thanks to SiYuan's block-based architecture, both entire mind maps and individual map nodes can be copied as permanent links. You can paste those links into external apps, and clicking them will open SiYuan, load the target map, and jump straight to the specific node.
+
+### Document tags
+
+Right-click a map document in the document tree and choose **Document tags**, or use the **Project** panel inside the map. Select a suggestion or press Enter to add a tag. Click × to remove it. Save to index the document in SiYuan’s tag panel. Node tags are managed separately.
+
+### Opening search from another SiYuan plugin
+
+Call `openSearch` from your plugin with a nonempty, single-line query. It searches the visible project by default. On desktop, supply a project root ID to open a specific map. On mobile, open the target first. In this example, `docId` is the SiYuan document ID of a document-tree map.
+
+```js
+const kmind = this.app.plugins.find(plugin => plugin.name === "siyuan-kmind-zen");
+await kmind.openSearch({ query: "Project plan" });
+await kmind.openSearch({ query: "Project plan", rootDocId: "doctree:" + docId });
+```
+
+You can also build a SiYuan link. Include the optional `rootDocId` in the same object and encode it once.
+
+```js
+const data = { schemaVersion: 1, action: "openSearch", query: "Project plan" };
+const url = "siyuan://plugins/siyuan-kmind-zen?data=" + encodeURIComponent(JSON.stringify(data));
+```
+
+The search panel displays literal text matches. The method returns `Promise<void>` and rejects invalid input, an unavailable target, or an edit that cannot be committed.
+
+### SiYuan Agent and MCP
+
+SiYuan Agent can list open maps, read outlines, search nodes, inspect node context, create Dock maps, add independent roots and extend subtrees. Editing an existing map requires the current window to hold its edit lock.
+
+The first MCP integration was tested with SiYuan 3.9.1. Keep SiYuan desktop or its desktop browser page open. Connect your MCP client to SiYuan’s built-in `/mcp` service using SiYuan’s authentication and tool exposure settings. Only authorize trusted clients, as results can include note excerpts. Discover the following tools with `tools/list` and use the full names returned by SiYuan.
+
+- `kmind_read` accepts `{"action":"list"}` for windows and open projects (a window that does not answer has `error` instead of `data`), `{"action":"outline"}` for the current map, `{"action":"search","query":"plan"}` for node search and `{"action":"context","id":"node ID"}` for node context. Supply `rootDocId` to read the active map in an open project. Omit the node ID to use the selected node. MOC maps are excluded.
+- `kmind_create` accepts a Markdown heading outline such as `{"query":"# Project plan\n## Milestones\n## Review"}` to create a new Dock map. The limits are 12,000 characters and 80 nodes. Check the Dock before retrying after a timeout or disconnection.
+- `kmind_append` adds nodes to an open map. `{"rootDocId":"project root ID","id":"node ID","expectedText":"Milestones","query":"# Beta\n## Checklist"}` extends that node, and `{"rootDocId":"project root ID","query":"# Risks\n## Schedule"}` adds an independent root. Take `rootDocId` from `list`. The optional `expectedText` stops the write if the node title no longer matches. The limits are those of `kmind_create`. The nodes go to the map currently shown in that project, whose window must hold the edit lock, and your selection stays unchanged. While you are editing whiteboard text in that map the write is refused; retry shortly. A result with `saved: false` means the nodes are already in the map but saving failed, so do not append them again. After a timeout or disconnection, read the outline and retry only if the nodes are missing. Existing nodes cannot be changed, moved or deleted via MCP.
+
+With multiple windows, call `list` first and pass the chosen `windows[].windowId` as `windowId` on each subsequent read, creation or append. List windows again after reconnecting.
 
 ## Roadmap
 
